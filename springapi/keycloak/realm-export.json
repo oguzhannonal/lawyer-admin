@@ -1,0 +1,64 @@
+{
+  "realm": "springapi",
+  "enabled": true,
+  "sslRequired": "none",
+
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+
+  "accessTokenLifespan": 86400,
+  "ssoSessionMaxLifespan": 86400,
+
+  "roles": {
+    "realm": [
+      {
+        "name": "admin",
+        "description": "Full system access - blog management, review moderation, contact messages"
+      },
+      {
+        "name": "user",
+        "description": "Standard user with limited access"
+      }
+    ]
+  },
+
+  "clients": [
+    {
+      "clientId": "springapi-backend",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "PLACEHOLDER_CHANGE_ME",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "publicClient": false,
+      "redirectUris": ["http://localhost:*/*"],
+      "webOrigins": ["+"],
+      "attributes": {
+        "access.token.lifespan": "86400"
+      }
+    }
+  ],
+
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "email": "admin@ibrahimtunurhukuk.com",
+      "firstName": "Akturek",
+      "lastName": "Alperen",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ibrahim123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["admin"]
+    }
+  ]
+}

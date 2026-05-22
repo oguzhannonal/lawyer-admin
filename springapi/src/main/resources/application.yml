@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/springapi_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+  # Keycloak OAuth2 Resource Server Configuration
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Keycloak'ın OIDC discovery endpoint'i
+          # {realm} yerine kendi realm adınızı yazın
+          issuer-uri: http://localhost:8081/realms/springapi
+          # Token'daki bu claim'i "username" olarak kullan
+          principal-attribute: preferred_username
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+
+# Frontend rebuild script path
+rebuild:
+  script-path: /tmp/rebuild-frontend.sh
